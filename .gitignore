@@ -1,1 +1,45 @@
-venv
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Backup files
+*_backup.py
+*_backup.pkl
+*_naive_bayes.pkl
+
+# Generated prediction results
+spam_predictions.csv
+filtered_predictions.csv
+prediction_history.csv
+
+# IDE settings
+.vscode/
+.idea/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

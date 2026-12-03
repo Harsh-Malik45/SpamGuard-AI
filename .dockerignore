@@ -1,0 +1,61 @@
+# Git
+.git
+.gitignore
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Private configuration
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Local database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Backup files
+*_backup.py
+*_backup.pkl
+*_naive_bayes.pkl
+
+# Old model files
+model.pkl
+vectorizer.pkl
+tuned_pipeline.pkl
+
+# Training files
+train_model.py
+compare_models.py
+tune_model.py
+spam.csv
+*.ipynb
+training/
+reports/
+
+# Evaluation reports
+model_comparison.csv
+model_comparison.png
+tuning_results.csv
+
+# Old deployment files
+Procfile
+setup.sh
+
+# Documentation
+README.md
+screenshots/
+
+# Temporary files
+*.log
+*.tmp
+.vscode/

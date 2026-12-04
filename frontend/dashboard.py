@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import requests
 
-from api_client import (
+from frontend.api_client import (
     fetch_history,
     fetch_analytics,
     remove_record,

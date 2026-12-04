@@ -43,3 +43,14 @@ prediction_history.csv
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Git repository
+.git/
+
+# Nested Python cache
+**/__pycache__/
+
+# Nested backup files
+**/*_backup.py
+**/*_backup.pkl
+**/*_naive_bayes.pkl

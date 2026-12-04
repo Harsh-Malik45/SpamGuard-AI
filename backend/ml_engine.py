@@ -7,7 +7,7 @@ from functools import lru_cache
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent / "models"
 
 ps = PorterStemmer()
 

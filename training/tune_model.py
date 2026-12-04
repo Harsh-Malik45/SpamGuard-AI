@@ -1,7 +1,13 @@
-
+from pathlib import Path
 import pandas as pd
 import nltk
 import pickle
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DATA_DIR = BASE_DIR / "data"
+MODELS_DIR = BASE_DIR / "models"
+REPORTS_DIR = BASE_DIR / "reports"
 
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
@@ -55,7 +61,7 @@ def transform_text(text):
 
 # 2. Load and clean dataset
 
-df = pd.read_csv('spam.csv', encoding='latin-1')
+df = pd.read_csv(DATA_DIR / 'spam.csv', encoding='latin-1')
 
 df = df[['v1', 'v2']].copy()
 
@@ -172,10 +178,9 @@ results = results.sort_values(
 )
 
 results.to_csv(
-    'tuning_results.csv',
+    REPORTS_DIR / 'tuning_results.csv',
     index=False
 )
-
 
 # 12. Get best pipeline
 
@@ -233,13 +238,13 @@ best_model = best_pipeline.named_steps['classifier']
 
 # 15. Save tuned model separately
 
-with open('tuned_model.pkl', 'wb') as file:
+with open(MODELS_DIR / 'tuned_model.pkl', 'wb') as file:
     pickle.dump(best_model, file)
 
-with open('tuned_vectorizer.pkl', 'wb') as file:
+with open(MODELS_DIR / 'tuned_vectorizer.pkl', 'wb') as file:
     pickle.dump(best_vectorizer, file)
 
-with open('tuned_pipeline.pkl', 'wb') as file:
+with open(MODELS_DIR / 'tuned_pipeline.pkl', 'wb') as file:
     pickle.dump(best_pipeline, file)
 
 

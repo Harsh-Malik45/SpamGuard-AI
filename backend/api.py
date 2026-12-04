@@ -1,4 +1,3 @@
-
 import os
 
 from dotenv import load_dotenv
@@ -13,14 +12,13 @@ from pydantic import (
 
 from contextlib import asynccontextmanager
 
-from ml_engine import (
+from backend.ml_engine import (
     load_model,
     predict_message,
     predict_bulk,
     get_model_info
 )
-
-from database import (
+from backend.database import (
     create_table,
     save_prediction,
     save_bulk_predictions,

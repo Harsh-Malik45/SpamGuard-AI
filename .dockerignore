@@ -1,4 +1,4 @@
-# Git
+ # Git
 .git
 .gitignore
 
@@ -32,12 +32,17 @@ __pycache__/
 model.pkl
 vectorizer.pkl
 tuned_pipeline.pkl
+models/model.pkl
+models/vectorizer.pkl
+models/spam_pipeline.pkl
+models/tuned_pipeline.pkl
 
 # Training files
 train_model.py
 compare_models.py
 tune_model.py
 spam.csv
+data/spam.csv
 *.ipynb
 training/
 reports/

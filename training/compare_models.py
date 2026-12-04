@@ -1,7 +1,13 @@
-
+from pathlib import Path
 import pandas as pd
 import nltk
 import matplotlib.pyplot as plt
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DATA_DIR = BASE_DIR / "data"
+MODELS_DIR = BASE_DIR / "models"
+REPORTS_DIR = BASE_DIR / "reports"
 
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
@@ -45,7 +51,10 @@ def transform_text(text):
 
 # 2. Load dataset
 
-df = pd.read_csv('spam.csv', encoding='latin-1')
+df = pd.read_csv(
+    DATA_DIR / 'spam.csv',
+    encoding='latin-1'
+)
 
 df = df[['v1', 'v2']].copy()
 
@@ -192,7 +201,7 @@ print(
 # 9. Save comparison results
 
 performance_df.to_csv(
-    'model_comparison.csv',
+    REPORTS_DIR / 'model_comparison.csv',
     index=False
 )
 
@@ -212,7 +221,7 @@ plt.xticks(rotation=20)
 plt.legend(loc='lower right')
 plt.tight_layout()
 
-plt.savefig('model_comparison.png')
+plt.savefig(REPORTS_DIR / 'model_comparison.png')
 plt.show()
 
 
@@ -294,19 +303,18 @@ final_model = final_pipeline.named_steps['classifier']
 
 # 17. Save new vectorizer
 
-with open('vectorizer.pkl', 'wb') as file:
+with open(MODELS_DIR / 'vectorizer.pkl', 'wb') as file:
     pickle.dump(final_vectorizer, file)
-
 
 # 18. Save new ML model
 
-with open('model.pkl', 'wb') as file:
+with open(MODELS_DIR / 'model.pkl', 'wb') as file:
     pickle.dump(final_model, file)
 
 
 # 19. Save complete pipeline
 
-with open('spam_pipeline.pkl', 'wb') as file:
+with open(MODELS_DIR / 'spam_pipeline.pkl', 'wb') as file:
     pickle.dump(final_pipeline, file)
 
 

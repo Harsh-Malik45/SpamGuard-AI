@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+ FROM python:3.14-slim
 
 WORKDIR /app
 
@@ -19,14 +19,12 @@ RUN python -m nltk.downloader \
     -d /usr/local/share/nltk_data \
     punkt punkt_tab stopwords
 
-COPY api.py .
-COPY ml_engine.py .
-COPY database.py .
-COPY tuned_model.pkl .
-COPY tuned_vectorizer.pkl .
+COPY backend/ ./backend/
+COPY models/tuned_model.pkl ./models/
+COPY models/tuned_vectorizer.pkl ./models/
 
 ENV ENABLE_HISTORY=false
 
 EXPOSE 8000
 
-CMD ["python", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "backend.api:app", "--host", "0.0.0.0", "--port", "8000"]

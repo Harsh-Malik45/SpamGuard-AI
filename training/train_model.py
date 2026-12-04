@@ -1,8 +1,13 @@
-
+from pathlib import Path
 import pandas as pd
 import nltk
 import string
 import pickle
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DATA_DIR = BASE_DIR / "data"
+MODELS_DIR = BASE_DIR / "models"
 
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
@@ -37,7 +42,7 @@ def transform_text(text):
 
 
 # 3. Load dataset
-df = pd.read_csv('spam.csv', encoding='latin-1')
+df = pd.read_csv(DATA_DIR / 'spam.csv', encoding='latin-1')
 
 # 4. Data cleaning
 df = df[['v1', 'v2']].copy()
@@ -83,10 +88,10 @@ print("Confusion Matrix:")
 print(confusion_matrix(y_test, y_pred))
 
 # 10. Save newly trained files
-with open('vectorizer.pkl', 'wb') as file:
+with open(MODELS_DIR / 'vectorizer.pkl', 'wb') as file:
     pickle.dump(tfidf, file)
 
-with open('model.pkl', 'wb') as file:
+with open(MODELS_DIR / 'model.pkl', 'wb') as file:
     pickle.dump(model, file)
 
 print("Model trained successfully!")

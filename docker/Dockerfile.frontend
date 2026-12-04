@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+ FROM python:3.14-slim
 
 WORKDIR /app
 
@@ -10,12 +10,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-COPY app.py .
-COPY api_client.py .
-COPY dashboard.py .
+COPY frontend/ ./frontend/
 COPY .streamlit/ .streamlit/
-COPY sample_messages.csv .
+COPY data/sample_messages.csv ./data/
 
 EXPOSE 8501
 
-CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+CMD ["python", "-m", "streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
